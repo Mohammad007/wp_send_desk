@@ -1,0 +1,2248 @@
+{
+  "info": {
+    "name": "Evolution API v2 (Complete)",
+    "description": "Generated from the official Evolution Foundation OpenAPI specs (docs.evolutionfoundation.com.br). Set baseUrl, apikey and instance in collection variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "apikey",
+      "value": "YOUR_GLOBAL_API_KEY"
+    },
+    {
+      "key": "instance",
+      "value": "my-instance"
+    }
+  ],
+  "item": [
+    {
+      "name": "Instance",
+      "item": [
+        {
+          "name": "Connect Instance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instance/connect/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instance",
+                "connect",
+                "{{instance}}"
+              ]
+            },
+            "description": "Connect instance to WhatsApp"
+          }
+        },
+        {
+          "name": "Get Connection State",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instance/connectionState/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instance",
+                "connectionState",
+                "{{instance}}"
+              ]
+            },
+            "description": "Get current connection state of instance"
+          }
+        },
+        {
+          "name": "Create Instance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instance/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instance",
+                "create"
+              ]
+            },
+            "description": "Create a new WhatsApp instance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instanceName\": \"{{instance}}\",\n  \"token\": \"\",\n  \"qrcode\": true,\n  \"number\": \"919999999999\",\n  \"integration\": \"WHATSAPP-BAILEYS\",\n  \"rejectCall\": false,\n  \"groupsIgnore\": false,\n  \"alwaysOnline\": false,\n  \"readMessages\": false,\n  \"readStatus\": false,\n  \"syncFullHistory\": false,\n  \"webhook\": {\n    \"url\": \"https://your-backend.com/webhook/evolution\",\n    \"byEvents\": false,\n    \"base64\": true,\n    \"headers\": {\n      \"Content-Type\": \"application/json\"\n    },\n    \"events\": [\n      \"QRCODE_UPDATED\",\n      \"CONNECTION_UPDATE\",\n      \"MESSAGES_UPSERT\",\n      \"MESSAGES_UPDATE\",\n      \"MESSAGES_DELETE\",\n      \"SEND_MESSAGE\",\n      \"CONTACTS_UPSERT\",\n      \"CHATS_UPSERT\",\n      \"PRESENCE_UPDATE\",\n      \"GROUPS_UPSERT\",\n      \"GROUP_PARTICIPANTS_UPDATE\",\n      \"CALL\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Instance",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instance/delete/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instance",
+                "delete",
+                "{{instance}}"
+              ]
+            },
+            "description": "Delete an instance"
+          }
+        },
+        {
+          "name": "Fetch All Instances",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instance/fetchInstances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instance",
+                "fetchInstances"
+              ]
+            },
+            "description": "Get list of all instances"
+          }
+        },
+        {
+          "name": "Logout Instance",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instance/logout/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instance",
+                "logout",
+                "{{instance}}"
+              ]
+            },
+            "description": "Logout and disconnect instance"
+          }
+        },
+        {
+          "name": "Restart Instance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instance/restart/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instance",
+                "restart",
+                "{{instance}}"
+              ]
+            },
+            "description": "Restart a WhatsApp instance"
+          }
+        },
+        {
+          "name": "Set Presence",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instance/setPresence/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instance",
+                "setPresence",
+                "{{instance}}"
+              ]
+            },
+            "description": "Set instance presence status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"presence\": \"available\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Connect with Pairing Code",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/instance/connect/{{instance}}?number=919999999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "instance",
+                "connect",
+                "{{instance}}"
+              ],
+              "query": [
+                {
+                  "key": "number",
+                  "value": "919999999999"
+                }
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Message",
+      "item": [
+        {
+          "name": "Send Buttons",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendButtons/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendButtons",
+                "{{instance}}"
+              ]
+            },
+            "description": "Send interactive buttons message",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"title\": \"Title\",\n  \"description\": \"Description\",\n  \"footer\": \"Footer\",\n  \"buttons\": [\n    {\n      \"type\": \"reply\",\n      \"displayText\": \"Yes\",\n      \"id\": \"btn_yes\"\n    },\n    {\n      \"type\": \"reply\",\n      \"displayText\": \"No\",\n      \"id\": \"btn_no\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send Contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendContact/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendContact",
+                "{{instance}}"
+              ]
+            },
+            "description": "Send contact card",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"contact\": [\n    {\n      \"fullName\": \"John Doe\",\n      \"wuid\": \"919999999999\",\n      \"phoneNumber\": \"+91 99999 99999\",\n      \"organization\": \"Company\",\n      \"email\": \"john@example.com\",\n      \"url\": \"https://example.com\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send List",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendList/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendList",
+                "{{instance}}"
+              ]
+            },
+            "description": "Send interactive list message",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"title\": \"Menu\",\n  \"description\": \"Choose an option\",\n  \"buttonText\": \"Open menu\",\n  \"footerText\": \"Footer\",\n  \"sections\": [\n    {\n      \"title\": \"Section 1\",\n      \"rows\": [\n        {\n          \"title\": \"Option 1\",\n          \"description\": \"Desc 1\",\n          \"rowId\": \"opt1\"\n        },\n        {\n          \"title\": \"Option 2\",\n          \"description\": \"Desc 2\",\n          \"rowId\": \"opt2\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send Location",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendLocation/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendLocation",
+                "{{instance}}"
+              ]
+            },
+            "description": "Send location message",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"name\": \"India Gate\",\n  \"address\": \"New Delhi\",\n  \"latitude\": 28.6129,\n  \"longitude\": 77.2295\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send Media Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendMedia/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendMedia",
+                "{{instance}}"
+              ]
+            },
+            "description": "Send media (image, video, document, audio)",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "number",
+                  "type": "text",
+                  "value": ""
+                },
+                {
+                  "key": "mediatype",
+                  "type": "text",
+                  "value": "image"
+                },
+                {
+                  "key": "media",
+                  "type": "file"
+                },
+                {
+                  "key": "caption",
+                  "type": "text",
+                  "value": ""
+                },
+                {
+                  "key": "fileName",
+                  "type": "text",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Send Poll",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendPoll/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendPoll",
+                "{{instance}}"
+              ]
+            },
+            "description": "Send poll message",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"name\": \"Which one?\",\n  \"selectableCount\": 1,\n  \"values\": [\n    \"Option A\",\n    \"Option B\",\n    \"Option C\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send Reaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendReaction/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendReaction",
+                "{{instance}}"
+              ]
+            },
+            "description": "Send emoji reaction to message",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": {\n    \"remoteJid\": \"919999999999@s.whatsapp.net\",\n    \"fromMe\": true,\n    \"id\": \"BAE5XXXXXXXXXXXX\"\n  },\n  \"reaction\": \"👍\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send Template Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendTemplate/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendTemplate",
+                "{{instance}}"
+              ]
+            },
+            "description": "Send WhatsApp Business template message",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"name\": \"hello_world\",\n  \"language\": \"en_US\",\n  \"components\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send Text Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendText/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendText",
+                "{{instance}}"
+              ]
+            },
+            "description": "Send a text message",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"text\": \"Hello from Evolution API!\",\n  \"delay\": 1200,\n  \"linkPreview\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send Media (URL / Base64)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendMedia/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendMedia",
+                "{{instance}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"mediatype\": \"image\",\n  \"mimetype\": \"image/png\",\n  \"caption\": \"Caption here\",\n  \"media\": \"https://example.com/image.png\",\n  \"fileName\": \"image.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send WhatsApp Audio (voice note)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendWhatsAppAudio/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendWhatsAppAudio",
+                "{{instance}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"audio\": \"https://example.com/audio.mp3\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send Sticker",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendSticker/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendSticker",
+                "{{instance}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"sticker\": \"https://example.com/sticker.webp\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send Status / Story",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/message/sendStatus/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "message",
+                "sendStatus",
+                "{{instance}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"text\",\n  \"content\": \"Hello status!\",\n  \"backgroundColor\": \"#008000\",\n  \"font\": 1,\n  \"allContacts\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chat",
+      "item": [
+        {
+          "name": "Archive Chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/archiveChat/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "archiveChat",
+                "{{instance}}"
+              ]
+            },
+            "description": "Archive or unarchive a chat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastMessage\": {\n    \"key\": {\n      \"remoteJid\": \"919999999999@s.whatsapp.net\",\n      \"fromMe\": true,\n      \"id\": \"BAE5XXXXXXXXXXXX\"\n    }\n  },\n  \"chat\": \"919999999999@s.whatsapp.net\",\n  \"archive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Find Chats",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/findChats/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "findChats",
+                "{{instance}}"
+              ]
+            },
+            "description": "Search and filter chats",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Find Contacts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/findContacts/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "findContacts",
+                "{{instance}}"
+              ]
+            },
+            "description": "Search and filter contacts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"where\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Find Messages",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/findMessages/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "findMessages",
+                "{{instance}}"
+              ]
+            },
+            "description": "Search and filter messages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"where\": {\n    \"key\": {\n      \"remoteJid\": \"919999999999@s.whatsapp.net\"\n    }\n  },\n  \"page\": 1,\n  \"offset\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Mark Message as Read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/markMessageAsRead/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "markMessageAsRead",
+                "{{instance}}"
+              ]
+            },
+            "description": "Mark message as read",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"readMessages\": [\n    {\n      \"remoteJid\": \"919999999999@s.whatsapp.net\",\n      \"fromMe\": true,\n      \"id\": \"BAE5XXXXXXXXXXXX\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Profile Name",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/updateProfileName/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "updateProfileName",
+                "{{instance}}"
+              ]
+            },
+            "description": "Update WhatsApp profile name",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My Business\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Profile Picture",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/updateProfilePicture/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "updateProfilePicture",
+                "{{instance}}"
+              ]
+            },
+            "description": "Update WhatsApp profile picture",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Profile Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/updateProfileStatus/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "updateProfileStatus",
+                "{{instance}}"
+              ]
+            },
+            "description": "Update WhatsApp status message",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Available\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Check WhatsApp Numbers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/whatsappNumbers/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "whatsappNumbers",
+                "{{instance}}"
+              ]
+            },
+            "description": "Check if numbers are on WhatsApp",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numbers\": [\n    \"919999999999\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Send Presence (typing...)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/sendPresence/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "sendPresence",
+                "{{instance}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"delay\": 1200,\n  \"presence\": \"composing\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Fetch Profile Picture URL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/fetchProfilePictureUrl/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "fetchProfilePictureUrl",
+                "{{instance}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Message for Everyone",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/deleteMessageForEveryone/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "deleteMessageForEveryone",
+                "{{instance}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"BAE5XXXXXXXXXXXX\",\n  \"remoteJid\": \"919999999999@s.whatsapp.net\",\n  \"fromMe\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Base64 From Media Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/chat/getBase64FromMediaMessage/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat",
+                "getBase64FromMediaMessage",
+                "{{instance}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": {\n    \"key\": {\n      \"id\": \"BAE5XXXXXXXXXXXX\"\n    }\n  },\n  \"convertToMp4\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Group",
+      "item": [
+        {
+          "name": "Create Group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/group/create/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "group",
+                "create",
+                "{{instance}}"
+              ]
+            },
+            "description": "Create a new WhatsApp group",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"My Group\",\n  \"description\": \"Group description\",\n  \"participants\": [\n    \"919999999999\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Group Info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/group/findGroupInfos/{{instance}}?groupJid=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "group",
+                "findGroupInfos",
+                "{{instance}}"
+              ],
+              "query": [
+                {
+                  "key": "groupJid",
+                  "value": "",
+                  "description": "WhatsApp group JID",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Get group information"
+          }
+        },
+        {
+          "name": "Get Participants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/group/participants/{{instance}}?groupJid=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "group",
+                "participants",
+                "{{instance}}"
+              ],
+              "query": [
+                {
+                  "key": "groupJid",
+                  "value": "",
+                  "description": "WhatsApp group JID",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Get group participants"
+          }
+        },
+        {
+          "name": "Update Participant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/group/updateParticipant/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "group",
+                "updateParticipant",
+                "{{instance}}"
+              ]
+            },
+            "description": "Add, remove, promote or demote participant",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"add\",\n  \"participants\": [\n    \"919999999999\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Fetch All Groups",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/group/fetchAllGroups/{{instance}}?getParticipants=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "group",
+                "fetchAllGroups",
+                "{{instance}}"
+              ],
+              "query": [
+                {
+                  "key": "getParticipants",
+                  "value": "false"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Get Invite Code",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/group/inviteCode/{{instance}}?groupJid=120363000000000000@g.us",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "group",
+                "inviteCode",
+                "{{instance}}"
+              ],
+              "query": [
+                {
+                  "key": "groupJid",
+                  "value": "120363000000000000@g.us"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Update Group Subject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/group/updateGroupSubject/{{instance}}?groupJid=120363000000000000@g.us",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "group",
+                "updateGroupSubject",
+                "{{instance}}"
+              ],
+              "query": [
+                {
+                  "key": "groupJid",
+                  "value": "120363000000000000@g.us"
+                }
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"New group name\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Group Description",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/group/updateGroupDescription/{{instance}}?groupJid=120363000000000000@g.us",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "group",
+                "updateGroupDescription",
+                "{{instance}}"
+              ],
+              "query": [
+                {
+                  "key": "groupJid",
+                  "value": "120363000000000000@g.us"
+                }
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"New description\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Leave Group",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/group/leaveGroup/{{instance}}?groupJid=120363000000000000@g.us",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "group",
+                "leaveGroup",
+                "{{instance}}"
+              ],
+              "query": [
+                {
+                  "key": "groupJid",
+                  "value": "120363000000000000@g.us"
+                }
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Label",
+      "item": [
+        {
+          "name": "Get Labels",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/label/findLabels/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "label",
+                "findLabels",
+                "{{instance}}"
+              ]
+            },
+            "description": "Get all labels"
+          }
+        },
+        {
+          "name": "Handle Label",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/label/handleLabel/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "label",
+                "handleLabel",
+                "{{instance}}"
+              ]
+            },
+            "description": "Add or remove label from chat/message",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"labelId\": \"1\",\n  \"action\": \"add\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Call",
+      "item": [
+        {
+          "name": "Offer Call",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/call/offer/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "call",
+                "offer",
+                "{{instance}}"
+              ]
+            },
+            "description": "Initiate a call",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"isVideo\": false,\n  \"callDuration\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Business",
+      "item": [
+        {
+          "name": "Get Catalog",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/business/getCatalog/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "business",
+                "getCatalog",
+                "{{instance}}"
+              ]
+            },
+            "description": "Get WhatsApp Business catalog",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"limit\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Collections",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/business/getCollections/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "business",
+                "getCollections",
+                "{{instance}}"
+              ]
+            },
+            "description": "Get catalog collections",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"919999999999\",\n  \"limit\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Template",
+      "item": [
+        {
+          "name": "Create Template",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/template/create/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "template",
+                "create",
+                "{{instance}}"
+              ]
+            },
+            "description": "Create WhatsApp Business template",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"order_update\",\n  \"category\": \"UTILITY\",\n  \"language\": \"en_US\",\n  \"components\": [\n    {\n      \"type\": \"BODY\",\n      \"text\": \"Hi {{1}}, your order {{2}} is confirmed.\",\n      \"example\": {\n        \"body_text\": [\n          [\n            \"John\",\n            \"#1234\"\n          ]\n        ]\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Template",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/template/delete/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "template",
+                "delete",
+                "{{instance}}"
+              ]
+            },
+            "description": "Delete a template",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"order_update\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Edit Template",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/template/edit/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "template",
+                "edit",
+                "{{instance}}"
+              ]
+            },
+            "description": "Edit existing template",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"order_update\",\n  \"components\": [\n    {\n      \"type\": \"BODY\",\n      \"text\": \"Hi {{1}}, your order {{2}} has shipped.\",\n      \"example\": {\n        \"body_text\": [\n          [\n            \"John\",\n            \"#1234\"\n          ]\n        ]\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Find Templates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/template/find/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "template",
+                "find",
+                "{{instance}}"
+              ]
+            },
+            "description": "Get all templates for instance"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {
+          "name": "Get Settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/settings/find/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings",
+                "find",
+                "{{instance}}"
+              ]
+            },
+            "description": "Get instance settings"
+          }
+        },
+        {
+          "name": "Set Settings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/settings/set/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings",
+                "set",
+                "{{instance}}"
+              ]
+            },
+            "description": "Configure instance settings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rejectCall\": false,\n  \"msgCall\": \"I can't take calls right now\",\n  \"groupsIgnore\": false,\n  \"alwaysOnline\": false,\n  \"readMessages\": false,\n  \"readStatus\": false,\n  \"syncFullHistory\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Proxy",
+      "item": [
+        {
+          "name": "Get Proxy",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proxy/find/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proxy",
+                "find",
+                "{{instance}}"
+              ]
+            },
+            "description": "Get proxy configuration"
+          }
+        },
+        {
+          "name": "Set Proxy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/proxy/set/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proxy",
+                "set",
+                "{{instance}}"
+              ]
+            },
+            "description": "Configure proxy for instance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"enabled\": false,\n  \"host\": \"proxy.example.com\",\n  \"port\": \"8080\",\n  \"protocol\": \"http\",\n  \"username\": \"\",\n  \"password\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhook & Websocket",
+      "item": [
+        {
+          "name": "Get Webhook",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/webhook/find/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "webhook",
+                "find",
+                "{{instance}}"
+              ]
+            },
+            "description": "Get webhook configuration"
+          }
+        },
+        {
+          "name": "Set Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/webhook/set/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "webhook",
+                "set",
+                "{{instance}}"
+              ]
+            },
+            "description": "Configure webhook for events",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"webhook\": {\n    \"enabled\": true,\n    \"url\": \"https://your-backend.com/webhook/evolution\",\n    \"headers\": {\n      \"Content-Type\": \"application/json\"\n    },\n    \"byEvents\": false,\n    \"base64\": true,\n    \"events\": [\n      \"QRCODE_UPDATED\",\n      \"CONNECTION_UPDATE\",\n      \"MESSAGES_UPSERT\",\n      \"MESSAGES_UPDATE\",\n      \"MESSAGES_DELETE\",\n      \"SEND_MESSAGE\",\n      \"CONTACTS_UPSERT\",\n      \"CHATS_UPSERT\",\n      \"PRESENCE_UPDATE\",\n      \"GROUPS_UPSERT\",\n      \"GROUP_PARTICIPANTS_UPDATE\",\n      \"CALL\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Set WebSocket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/websocket/set/{{instance}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "websocket",
+                "set",
+                "{{instance}}"
+              ]
+            },
+            "description": "Configure WebSocket events",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"websocket\": {\n    \"enabled\": true,\n    \"events\": [\n      \"QRCODE_UPDATED\",\n      \"CONNECTION_UPDATE\",\n      \"MESSAGES_UPSERT\",\n      \"MESSAGES_UPDATE\",\n      \"MESSAGES_DELETE\",\n      \"SEND_MESSAGE\",\n      \"CONTACTS_UPSERT\",\n      \"CHATS_UPSERT\",\n      \"PRESENCE_UPDATE\",\n      \"GROUPS_UPSERT\",\n      \"GROUP_PARTICIPANTS_UPDATE\",\n      \"CALL\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "General",
+      "item": [
+        {
+          "name": "API Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            },
+            "description": "Get API status and version information"
+          }
+        },
+        {
+          "name": "Verify Facebook Credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{apikey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/verify-creds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verify-creds"
+              ]
+            },
+            "description": "Verify Facebook/Meta Business API credentials"
+          }
+        }
+      ]
+    }
+  ]
+}

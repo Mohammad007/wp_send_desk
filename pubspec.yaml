@@ -1,0 +1,34 @@
+name: wa_send_desk
+description: "WA Send Desk — Private WhatsApp Business Cloud API operator utility."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  http: ^1.3.0
+  sqflite: ^2.4.1
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  flutter_secure_storage: ^9.2.4
+  file_picker: ^8.1.7
+  csv: ^6.0.0
+  intl: ^0.20.2
+  share_plus: ^10.1.4
+  uuid: ^4.5.1
+  workmanager: ^0.10.10
+  image: ^4.13.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.3.4+4
+
+flutter:
+  uses-material-design: true
